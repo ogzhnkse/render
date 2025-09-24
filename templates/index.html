@@ -18,6 +18,7 @@
 <body>
     <h1>FLL 2025 Sunum Değerlendirme Sistemi</h1>
     <img src="{{ url_for('static', filename='logo.png') }}" alt="Site Logosu">
+    <a href="/logout">Çıkış Yap</a>
     <hr>
     <h3>Öğrenci Puanlaması</h3>
     <form action="/degerlendir" method="post">
@@ -33,28 +34,28 @@
             <option value="3">3</option><option value="2">2</option>
             <option value="1">1</option>
         </select>
-
+        
         <label for="cozum">Yenilikçi Çözüm Önerisi:</label>
         <select id="cozum" name="cozum">
             <option value="5">5</option><option value="4">4</option>
             <option value="3">3</option><option value="2">2</option>
             <option value="1">1</option>
         </select>
-
+        
         <label for="anlasilabilirlik">Anlaşılabilirlik ve Sunum Akışı:</label>
         <select id="anlasilabilirlik" name="anlasilabilirlik">
             <option value="5">5</option><option value="4">4</option>
             <option value="3">3</option><option value="2">2</option>
             <option value="1">1</option>
         </select>
-
+        
         <label for="zaman">Zaman Yönetimi:</label>
         <select id="zaman" name="zaman">
             <option value="5">5</option><option value="4">4</option>
             <option value="3">3</option><option value="2">2</option>
             <option value="1">1</option>
         </select>
-
+        
         <label for="potansiyel">Çözümün Potansiyeli ve Uygulanabilirliği:</label>
         <select id="potansiyel" name="potansiyel">
             <option value="5">5</option><option value="4">4</option>
@@ -69,7 +70,7 @@
     <hr>
     <h3>Kaydedilen Öğrenciler</h3>
     <a href="/excel_indir"><button type="button">Excel Dosyasını İndir</button></a>
-
+    
     <table>
         <thead>
             <tr>
