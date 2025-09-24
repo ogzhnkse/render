@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>FLL Sunum Değerlendirme</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+        img { display: block; margin: 0 auto 20px auto; max-width: 200px; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label { text-align: right; padding-right: 10px; }
+        input, select { width: 100%; }
+        .button-group { text-align: center; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>FLL 2025 Sunum Değerlendirme Sistemi</h1>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="Site Logosu">
+    <hr>
+    <h3>Öğrenci Puanlaması</h3>
+    <form action="/degerlendir" method="post">
+        <label for="ogrenci_adi">Öğrenci Adı:</label>
+        <input type="text" id="ogrenci_adi" name="ogrenci_adi" required>
+
+        <label for="ogrenci_sinifi">Sınıf:</label>
+        <input type="text" id="ogrenci_sinifi" name="ogrenci_sinifi" required>
+
+        <label for="arastirma">Araştırma ve Problemin Tanımı:</label>
+        <select id="arastirma" name="arastirma">
+            <option value="5">5</option><option value="4">4</option>
+            <option value="3">3</option><option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="cozum">Yenilikçi Çözüm Önerisi:</label>
+        <select id="cozum" name="cozum">
+            <option value="5">5</option><option value="4">4</option>
+            <option value="3">3</option><option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="anlasilabilirlik">Anlaşılabilirlik ve Sunum Akışı:</label>
+        <select id="anlasilabilirlik" name="anlasilabilirlik">
+            <option value="5">5</option><option value="4">4</option>
+            <option value="3">3</option><option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="zaman">Zaman Yönetimi:</label>
+        <select id="zaman" name="zaman">
+            <option value="5">5</option><option value="4">4</option>
+            <option value="3">3</option><option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="potansiyel">Çözümün Potansiyeli ve Uygulanabilirliği:</label>
+        <select id="potansiyel" name="potansiyel">
+            <option value="5">5</option><option value="4">4</option>
+            <option value="3">3</option><option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+
+        <div class="button-group">
+            <button type="submit">Puanlamayı Kaydet</button>
+        </div>
+    </form>
+    <hr>
+    <h3>Kaydedilen Öğrenciler</h3>
+    <a href="/excel_indir"><button type="button">Excel Dosyasını İndir</button></a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Öğrenci Adı</th>
+                <th>Sınıf</th>
+                <th>Araştırma</th>
+                <th>Çözüm</th>
+                <th>Anlaşılırlık</th>
+                <th>Zaman</th>
+                <th>Potansiyel</th>
+                <th>Toplam Puan</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ogrenci in ogrenciler %}
+            <tr>
+                <td>{{ ogrenci["Öğrenci Adı"] }}</td>
+                <td>{{ ogrenci["Sınıf"] }}</td>
+                <td>{{ ogrenci["Araştırma"] }}</td>
+                <td>{{ ogrenci["Çözüm"] }}</td>
+                <td>{{ ogrenci["Anlaşılırlık"] }}</td>
+                <td>{{ ogrenci["Zaman"] }}</td>
+                <td>{{ ogrenci["Potansiyel"] }}</td>
+                <td>{{ ogrenci["Toplam Puan"] }}</td>
+                <td>
+                    <a href="{{ url_for('sil', ogrenci_adi=ogrenci['Öğrenci Adı']) }}">Sil</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
